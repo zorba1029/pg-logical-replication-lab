@@ -50,8 +50,13 @@ Requirements:
 ```bash
 git clone https://github.com/zorba1029/pg-logical-replication-lab.git
 cd pg-logical-replication-lab
-./scripts/demo.sh
+make check
+make demo
 ```
+
+`make check` is the canonical local verification command on macOS and Linux.
+It runs rustfmt, Clippy with warnings denied, and unit tests. GitHub Actions runs
+that exact command; it is CI only and contains no deployment step.
 
 Equivalent manual commands:
 
@@ -72,7 +77,7 @@ RUST_LOG=info cargo run -- consume
 ## Crash/replay proof
 
 ```bash
-./scripts/crash-replay.sh
+make crash-replay
 ```
 
 The script intentionally exits with code `86` after the sink transaction is
@@ -90,6 +95,10 @@ PASS: replay occurred without duplicate sink effects
 
 | Command | Purpose |
 |---|---|
+| `make check` | Run the same format, lint, and unit checks used by CI |
+| `make demo` | Start PostgreSQL and run the basic end-to-end demo |
+| `make crash-replay` | Prove replay does not duplicate sink effects |
+| `make down` | Stop PostgreSQL and remove the lab volume |
 | `cargo run -- setup` | Create source/sink tables, publication, and slot |
 | `cargo run -- produce --count N` | Insert N orders and transactional WAL messages |
 | `cargo run -- consume` | Poll and process continuously |
