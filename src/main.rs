@@ -114,12 +114,11 @@ async fn setup(pool: &sqlx::PgPool, config: &Config) -> Result<()> {
     .execute(pool)
     .await?;
 
-    let publication_exists: bool = sqlx::query_scalar(
-        "SELECT EXISTS (SELECT 1 FROM pg_publication WHERE pubname = $1)",
-    )
-    .bind(&config.publication_name)
-    .fetch_one(pool)
-    .await?;
+    let publication_exists: bool =
+        sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM pg_publication WHERE pubname = $1)")
+            .bind(&config.publication_name)
+            .fetch_one(pool)
+            .await?;
 
     if !publication_exists {
         let statement = format!(
@@ -193,12 +192,11 @@ async fn inspect(pool: &sqlx::PgPool, config: &Config) -> Result<()> {
     let source_count: i64 = sqlx::query_scalar("SELECT count(*) FROM source_orders")
         .fetch_one(pool)
         .await?;
-    let sink_count: i64 = sqlx::query_scalar(
-        "SELECT count(*) FROM cdc_sink_events WHERE consumer_name = $1",
-    )
-    .bind(&config.consumer_name)
-    .fetch_one(pool)
-    .await?;
+    let sink_count: i64 =
+        sqlx::query_scalar("SELECT count(*) FROM cdc_sink_events WHERE consumer_name = $1")
+            .bind(&config.consumer_name)
+            .fetch_one(pool)
+            .await?;
 
     let checkpoint: Option<String> = sqlx::query_scalar(
         "SELECT confirmed_lsn::text FROM cdc_checkpoints WHERE consumer_name = $1",
@@ -238,4 +236,3 @@ async fn inspect(pool: &sqlx::PgPool, config: &Config) -> Result<()> {
 
     Ok(())
 }
-

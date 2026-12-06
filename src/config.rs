@@ -58,4 +58,3 @@ fn validate_identifier(name: &str, value: &str) -> Result<()> {
     }
     Ok(())
 }
-

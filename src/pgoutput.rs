@@ -4,7 +4,9 @@ use anyhow::{bail, Context, Result};
 /// the source transaction emits a domain event with `pg_logical_emit_message`.
 #[derive(Debug, PartialEq)]
 pub enum Message {
-    Begin { xid: u32 },
+    Begin {
+        xid: u32,
+    },
     Commit {
         commit_lsn: u64,
         end_lsn: u64,
@@ -178,4 +180,3 @@ mod tests {
         assert!(error.contains("truncated"));
     }
 }
-

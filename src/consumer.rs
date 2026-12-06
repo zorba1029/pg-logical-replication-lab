@@ -16,12 +16,7 @@ struct PendingEvent {
     payload: Value,
 }
 
-pub async fn run(
-    pool: &PgPool,
-    config: &Config,
-    once: bool,
-    crash_after_sink: bool,
-) -> Result<()> {
+pub async fn run(pool: &PgPool, config: &Config, once: bool, crash_after_sink: bool) -> Result<()> {
     let mut stop = std::pin::pin!(tokio::signal::ctrl_c());
 
     loop {
@@ -212,4 +207,3 @@ async fn advance_slot(pool: &PgPool, config: &Config, end_lsn: u64) -> Result<()
         .await?;
     Ok(())
 }
-
